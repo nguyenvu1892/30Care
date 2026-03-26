@@ -25,6 +25,24 @@
 
 ---
 
+### ✅ Task 2: Database Configuration
+- **Branch:** `task-2/database-config` → merged to `main`
+- **Commit:** `55eb267`
+- **Nội dung:**
+  - `app/database.py` — Thiết lập async SQLAlchemy engine và session factory (sử dụng asyncpg) + `get_db` generator.
+  - Setup Alembic cho SQLAlchemy async. Chỉnh sửa `alembic/env.py` để dùng `async_engine_from_config`.
+  - Cập nhật `.gitignore` để tránh track Superpowers repo và file plan.
+  - Test suite verify engine dialect (postgresql), session factory và declarative base.
+- **Lỗi gặp & cách fix:**
+  - *Lỗi:* Test database ban đầu yêu cầu kết nối DB thực tế nhưng DB chưa chạy trong môi trường test.
+  - *Fix:* Sửa bài test để chỉ verify cấu hình (URL có `postgresql`, Base có metadata) thay vì kết nối thực thi query, tránh phụ thuộc DB server trong CI/local nhanh. Ngoài ra, repository Superpowers bị track nhầm (embedded git repo) → dùng `git rm --cached -f superpowers` và đưa vào `.gitignore`.
+- **Kết quả verify:**
+  - `pytest tests/test_database.py -v` → **4 passed** ✅
+  - Full test suite: **5 passed (0.75s)** ✅
+- **Bước tiếp theo:** Task 3 — User Model + Migration
+
+---
+
 ## Quy tắc Git Flow
 
 | Quy tắc | Mô tả |

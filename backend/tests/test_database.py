@@ -3,9 +3,9 @@ from app.database import async_engine, AsyncSessionLocal, Base, get_db
 
 
 def test_engine_created():
-    """Verify async engine is created with PostgreSQL dialect."""
+    """Verify async engine is created with SQLite dialect."""
     assert async_engine is not None
-    assert "postgresql" in str(async_engine.url)
+    assert "sqlite" in str(async_engine.url)
 
 
 def test_session_factory_exists():

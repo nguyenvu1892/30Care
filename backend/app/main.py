@@ -19,6 +19,10 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    # Routers
+    from app.api.auth import router as auth_router
+    app.include_router(auth_router)
+
     @app.get("/health", tags=["system"])
     async def health_check():
         return {"status": "healthy", "version": settings.APP_VERSION}

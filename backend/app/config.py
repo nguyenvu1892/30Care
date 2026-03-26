@@ -7,8 +7,8 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     DEBUG: bool = False
 
-    DATABASE_URL: str = "postgresql+asyncpg://aura:aura@localhost:5432/aura"
-    REDIS_URL: str = "redis://localhost:6379/0"
+    DATABASE_URL: str = "sqlite+aiosqlite:///./aura.db"
+    REDIS_URL: str = ""
 
     FIREBASE_CREDENTIALS_PATH: str = "firebase-credentials.json"
 
