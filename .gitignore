@@ -34,5 +34,12 @@ htmlcov/
 # Superpowers worktrees
 .worktrees/
 
+# Superpowers skills (cloned separately)
+superpowers/
+
+# Plan docs (kept in brain artifacts)
+implementation_plan.md
+implementation_plan_part2.md
+
 # Artifacts
 *.log
