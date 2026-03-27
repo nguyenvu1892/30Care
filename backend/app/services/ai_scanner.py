@@ -1,5 +1,9 @@
+"""
+Ingredient Scanner Service — Gemini OCR (google-genai SDK)
+"""
 import json
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 from app.config import get_settings
 
 
@@ -25,8 +29,7 @@ Return ONLY valid JSON (no markdown, no code blocks):
 class IngredientScannerService:
     def __init__(self):
         settings = get_settings()
-        if settings.GEMINI_API_KEY:
-            genai.configure(api_key=settings.GEMINI_API_KEY)
+        self._client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
     async def scan(
         self,
@@ -46,9 +49,13 @@ class IngredientScannerService:
         concern_str = ", ".join(concerns) if concerns else "none specified"
         prompt = INGREDIENT_PROMPT.format(skin_type=skin_type, concerns=concern_str)
 
-        model = genai.GenerativeModel("gemini-2.0-flash")
-        image_part = {"mime_type": "image/jpeg", "data": image_bytes}
-        response = model.generate_content([prompt, image_part])
+        image_part = types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg")
+        text_part = types.Part(text=prompt)
+
+        response = self._client.models.generate_content(
+            model="gemini-2.0-flash",
+            contents=[types.Content(role="user", parts=[text_part, image_part])],
+        )
         text = response.text.strip()
         if text.startswith("```"):
             text = text.split("\n", 1)[1]

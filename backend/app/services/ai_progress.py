@@ -1,5 +1,9 @@
+"""
+Progress Comparison Service — Gemini Vision (google-genai SDK)
+"""
 import json
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 from app.config import get_settings
 
 
@@ -18,8 +22,7 @@ Return ONLY valid JSON (no markdown, no code blocks):
 class ProgressService:
     def __init__(self):
         settings = get_settings()
-        if settings.GEMINI_API_KEY:
-            genai.configure(api_key=settings.GEMINI_API_KEY)
+        self._client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
     async def compare(self, old_image: bytes, new_image: bytes) -> dict:
         """Compare two progress photos using Gemini Vision."""
@@ -28,13 +31,14 @@ class ProgressService:
     async def _call_gemini_compare(
         self, old_image: bytes, new_image: bytes
     ) -> dict:
-        model = genai.GenerativeModel("gemini-2.0-flash")
-        parts = [
-            COMPARE_PROMPT,
-            {"mime_type": "image/jpeg", "data": old_image},
-            {"mime_type": "image/jpeg", "data": new_image},
-        ]
-        response = model.generate_content(parts)
+        old_part = types.Part.from_bytes(data=old_image, mime_type="image/jpeg")
+        new_part = types.Part.from_bytes(data=new_image, mime_type="image/jpeg")
+        text_part = types.Part(text=COMPARE_PROMPT)
+
+        response = self._client.models.generate_content(
+            model="gemini-2.0-flash",
+            contents=[types.Content(role="user", parts=[text_part, old_part, new_part])],
+        )
         text = response.text.strip()
         if text.startswith("```"):
             text = text.split("\n", 1)[1]

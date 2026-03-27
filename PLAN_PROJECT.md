@@ -92,14 +92,14 @@ backend/
 | 4 | Firebase Auth Service | ✅ Done |
 | 5 | Auth API Endpoints | ✅ Done |
 | 6 | ~~Docker Compose~~ | ⛔ Skipped |
-| 7 | Product Model + CRUD API | ⬜ Todo |
-| 8 | Routine Model + API | ⬜ Todo |
-| 9 | Affiliate Click Tracking | ⬜ Todo |
-| 10 | S3 Media Upload Service | ⬜ Todo |
-| 11 | ~~Redis Caching~~ → In-Memory Cache | ⬜ Todo |
-| 12 | Onboarding Quiz API | ⬜ Todo |
+| 7 | Product Model + CRUD API | ✅ Done |
+| 8 | Routine Model + API | ✅ Done |
+| 9 | Affiliate Click Tracking | ✅ Done |
+| 10 | S3 Media Upload Service | ✅ Done |
+| 11 | ~~Redis Caching~~ → In-Memory Cache | ✅ Done |
+| 12 | Onboarding Quiz API | ✅ Done |
 
-> **15/15 tests passing** across Tasks 1-5
+> **29/29 tests passing** across Tasks 1-12
 
 ---
 
@@ -399,10 +399,12 @@ Return JSON:
 
 | Task | Description | Status |
 |------|-------------|--------|
-| 13 | Skin Analysis (Gemini Vision) | ⬜ Todo |
-| 14 | Virtual Try-On (MediaPipe) | ⬜ Todo |
-| 15 | Before/After Progress Tracking | ⬜ Todo |
-| 16 | Ingredient Scanner (OCR + Gemini) | ⬜ Todo |
+| 13 | Skin Analysis (Gemini Vision) | ✅ Done |
+| 14 | ~~Virtual Try-On (MediaPipe)~~ → Client-side Flutter | ✅ Done (moved) |
+| 15 | Before/After Progress Tracking | ✅ Done |
+| 16 | Ingredient Scanner (OCR + Gemini) | ✅ Done |
+
+> **37/37 tests passing** across all tasks (Sprint 1 + 2)
 
 ## Sprint 2 Dependencies (add to pyproject.toml)
 ```toml
